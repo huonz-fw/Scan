@@ -167,7 +167,7 @@ button.warn{border-color:var(--warnline);color:var(--warntx)}
 #finder{display:flex;gap:8px}#finder input{flex:1;min-width:0}#finder button{min-width:48px}
 #histList.list{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 10px}
 #histList.list .hrow:first-child{border-top:0}
-#histList.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+#histList.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:12px 7px}
 #histList.grid .hrow{position:relative;border:0;padding:0;display:block;min-width:0}
 #histList.grid .op{flex-direction:column;align-items:stretch;gap:5px;width:100%}
 #histList.grid img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--line);border-radius:10px}
@@ -175,12 +175,20 @@ button.warn{border-color:var(--warnline);color:var(--warntx)}
 #histList.grid small{overflow:hidden;text-overflow:ellipsis}
 #histList.grid .del{position:absolute;top:5px;right:5px;min-height:36px;min-width:36px;padding:0 8px;background:#000a;color:#fff;border:0}
 #histList.grid .del.arm{background:#b91c1c}
+#histList.grid span{font-size:11px;line-height:1.3}#histList.grid small{font-size:10px}
+#histList.grid img{border-radius:8px}
+#histList.grid .op{gap:4px;min-height:0}
+#histList.grid .del{top:3px;right:3px;min-height:28px;min-width:28px;width:28px;height:28px;padding:0;border-radius:50%;font-size:12px}
+#histList.grid .del.arm{width:auto;padding:0 7px;border-radius:14px}
 #histList:empty{display:none}
-#homeBar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;background:var(--panel);border-top:1px solid var(--line);padding:8px 12px max(8px,env(safe-area-inset-bottom))}
-#homeBar button{background:none;border-color:transparent;flex-direction:column;gap:0;font-size:12px;justify-self:center;min-width:88px}
-#homeBar button i{font-style:normal;font-size:22px}
-#homeBar #bCam{width:68px;height:68px;min-width:68px;border-radius:50%;background:var(--ac);color:#fff;padding:0}
-#homeBar #bCam i{font-size:28px}
+#homeBar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--panel);border-top:1px solid var(--line);padding:8px max(8px,calc(50% - 260px)) max(8px,env(safe-area-inset-bottom))}
+#homeBar button,#homeBar button:hover{background:none;border-color:transparent;flex-direction:column;gap:5px;padding:2px 0;min-width:0;font-size:12px}
+#homeBar i{width:56px;height:44px;border-radius:16px;background:var(--panel2);display:flex;align-items:center;justify-content:center;transition:transform .1s}
+#homeBar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#homeBar button:hover i{background:var(--hover)}
+#homeBar button:active i{transform:scale(.93)}
+#homeBar #bCam i{background:var(--ac);color:#fff;box-shadow:0 4px 14px #3b82f655}
+#homeBar #bCam{font-weight:600;color:var(--ac2)}
 
 /* ---- thanh công cụ theo nhóm ---- */
 .nav{grid-template-columns:repeat(4,1fr)}
@@ -188,7 +196,9 @@ button.warn{border-color:var(--warnline);color:var(--warntx)}
 #filters button{flex:0 0 auto}
 .seg button{white-space:normal}
 h4{margin:12px 0 6px;font-size:14px;font-weight:600}
-#empty{background:var(--bg)}.hrow img{border:1px solid var(--line)}
+header{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}header .side{width:auto}header .side button{white-space:nowrap}
+#empty{background:var(--bg)}
+#cvRes.masking{touch-action:none;cursor:crosshair}.hrow img{border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -218,9 +228,10 @@ h4{margin:12px 0 6px;font-size:14px;font-weight:600}
 <div id="thumbs" class="hide"></div>
 
 <nav id="homeBar">
-  <button id="bPick"><i>🖼</i>Thư viện</button>
-  <button id="bCam" aria-label="Chụp tài liệu"><i>📷</i></button>
-  <button id="bImgText"><i>🔤</i>Lấy chữ</button>
+  <button id="bPick"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.7"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></i>Thư viện</button>
+  <button id="bCam" aria-label="Chụp tài liệu"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></svg></i>Chụp</button>
+  <button id="bImgText"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 9h8M12 9v7"/></svg></i>Lấy chữ</button>
+  <button id="bConv"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9a7 7 0 0 1 12-3.5L19 8M19 4v4h-4M19 15a7 7 0 0 1-12 3.5L5 16M5 20v-4h4"/></svg></i>Chuyển đổi</button>
 </nav>
 
 <div id="tools" class="hide">
@@ -238,6 +249,11 @@ h4{margin:12px 0 6px;font-size:14px;font-weight:600}
       <div class="hint">Kéo chữ ký tới đúng chỗ cần ký</div>
       <div class="line"><label class="sl">Kích thước <input type="range" id="rStamp" min="6" max="80" value="28"></label></div>
       <div class="line"><button class="pri" id="bStampOk">✓ Chèn vào trang</button><button id="bStampNo">Huỷ</button></div>
+    </div>
+    <div id="maskBar" class="hide">
+      <div class="hint">Kéo ngón tay trên trang để khoanh chỗ cần che</div>
+      <div class="line"><button class="chip on" data-m="black">⬛ Đen</button><button class="chip" data-m="white">⬜ Trắng</button><button class="chip" data-m="blur">▦ Làm mờ</button></div>
+      <div class="line"><button id="bMaskAuto">✨ Tự tìm số, email</button><button id="bMaskUndo">↩ Bỏ ô vừa che</button><button class="pri" id="bMaskOk">✓ Xong</button></div>
     </div>
     <div id="mainTools">
       <div class="tp" id="tp-ed">
@@ -265,12 +281,12 @@ h4{margin:12px 0 6px;font-size:14px;font-weight:600}
       </div>
       <div class="tp hide" id="tp-tn">
         <div class="line"><button id="bStamp">🖋 Chèn chữ ký</button><button id="bSigHere">✂ Tách nền chữ ký, con dấu</button></div>
-        <div class="line"><button id="bUnstamp">↩ Gỡ chữ ký vừa chèn</button><label class="ck"><input type="checkbox" id="ckInk"> Xoá mực màu, dấu đỏ</label></div>
+        <div class="line"><button id="bMask">🕶 Che thông tin</button><button id="bUnstamp">↩ Gỡ chữ ký vừa chèn</button><label class="ck"><input type="checkbox" id="ckInk"> Xoá mực màu, dấu đỏ</label></div>
       </div>
       <nav class="nav">
         <button data-t="ed" class="on"><i>🎨</i>Chỉnh sửa</button>
         <button data-t="bc"><i>🗂</i>Bố cục</button>
-        <button data-t="tn"><i>✍️</i>Tách &amp; ký</button>
+        <button data-t="tn"><i>✍️</i>Ký &amp; che</button>
         <button id="bOcr"><i>🔤</i>Lấy chữ</button>
       </nav>
     </div>
@@ -284,6 +300,8 @@ h4{margin:12px 0 6px;font-size:14px;font-weight:600}
   <div class="seg" id="segView"><button data-v="list">☰ Danh sách</button><button data-v="grid">▦ Lưới ảnh</button></div>
   <h4>Màu nền</h4>
   <div class="seg" id="segTheme"><button data-v="light">☀ Sáng</button><button data-v="dark">🌙 Tối</button><button data-v="system">Theo máy</button></div>
+  <h4>Dữ liệu</h4>
+  <div class="seg"><button id="bBackup">⬇ Sao lưu</button><button id="bRestore">⬆ Khôi phục</button></div>
   <div class="big"><button id="bSetClose">Đóng</button></div>
 </div></div>
 
@@ -424,7 +442,7 @@ async function addFiles(files){
 }
 let uid=0;
 function newPage(src,name,quad){
-  return {uid:++uid,src,name:name||'trang',quad:quad||detectQuad(src),filter:'auto',br:0,ct:0,sh:0,noInk:false,rot:0,warped:null,final:null,stamps:[]};
+  return {uid:++uid,src,name:name||'trang',quad:quad||detectQuad(src),filter:'auto',br:0,ct:0,sh:0,noInk:false,rot:0,warped:null,final:null,stamps:[],masks:[]};
 }
 let startNew=false,docId=null;
 function addCanvas(src,name){
@@ -631,8 +649,39 @@ function applyFilter(p){
   const rot=((p.rot%360)+360)%360, swap=rot===90||rot===270, fc=document.createElement('canvas');
   fc.width=swap?h:w;fc.height=swap?w:h;const x=fc.getContext('2d');
   x.save();x.translate(fc.width/2,fc.height/2);x.rotate(rot*Math.PI/180);x.drawImage(t,-w/2,-h/2);x.restore();
+  drawMasks(p,fc);
   for(const st of p.stamps){const sw=st.wpx,sh2=sw*st.c.height/st.c.width;x.drawImage(st.c,st.cx*fc.width-sw/2,st.cy*fc.height-sh2/2,sw,sh2)}
   p.final=fc;
+}
+/* ô che lưu 4 góc theo toạ độ ảnh gốc, nên cắt viền lại hay xoay trang vẫn che đúng chỗ */
+function proj(H,[x,y]){const d=H[6]*x+H[7]*y+1;return[(H[0]*x+H[1]*y+H[2])/d,(H[3]*x+H[4]*y+H[5])/d]}
+const pageRect=p=>{const w=p.warped.width,h=p.warped.height;return[[0,0],[w,0],[w,h],[0,h]]};
+const turn=p=>((p.rot%360)+360)%360;
+/* điểm trên trang đang hiển thị -> điểm trên ảnh gốc */
+function toSource(p,[X,Y]){
+  const w=p.warped.width,h=p.warped.height,r=turn(p);
+  const q=r===90?[Y,h-X]:r===180?[w-X,h-Y]:r===270?[w-Y,X]:[X,Y];
+  return proj(homography(pageRect(p),p.quad),q);
+}
+function drawMasks(p,fc){
+  if(!p.masks.length)return;
+  const w=p.warped.width,h=p.warped.height,r=turn(p),H=homography(p.quad,pageRect(p)),x=fc.getContext('2d');
+  for(const m of p.masks){
+    const pts=m.pts.map(q=>{const[a,b]=proj(H,q);return r===90?[h-b,a]:r===180?[w-a,h-b]:r===270?[b,w-a]:[a,b]});
+    x.save();x.beginPath();pts.forEach((a,i)=>i?x.lineTo(a[0],a[1]):x.moveTo(a[0],a[1]));x.closePath();
+    if(m.mode==='blur'){
+      const xs=pts.map(a=>a[0]),ys=pts.map(a=>a[1]),bx=Math.max(0,Math.floor(Math.min(...xs))),by=Math.max(0,Math.floor(Math.min(...ys))),
+        bw=Math.min(fc.width,Math.ceil(Math.max(...xs)))-bx,bh=Math.min(fc.height,Math.ceil(Math.max(...ys)))-by;
+      if(bw>0&&bh>0){
+        const cell=Math.max(10,Math.min(bw,bh)/2.2),tw=Math.max(1,Math.round(bw/cell)),th=Math.max(1,Math.round(bh/cell));
+        /* thu nhỏ từng nửa để mỗi ô lấy màu trung bình, không phải một điểm ngẫu nhiên */
+        let t=document.createElement('canvas');t.width=bw;t.height=bh;t.getContext('2d').drawImage(fc,bx,by,bw,bh,0,0,bw,bh);
+        while(t.width>tw||t.height>th){const u=document.createElement('canvas');u.width=Math.max(tw,t.width>>1);u.height=Math.max(th,t.height>>1);u.getContext('2d').drawImage(t,0,0,u.width,u.height);t=u}
+        x.clip();x.imageSmoothingEnabled=false;x.drawImage(t,0,0,t.width,t.height,bx,by,bw,bh);
+      }
+    }else{x.fillStyle=x.strokeStyle=m.mode==='white'?'#fff':'#000';x.lineWidth=2;x.fill();x.stroke()}
+    x.restore();
+  }
 }
 function processPage(p){p.kind=null;p.warped=warp(p.src,p.quad);p.bg=makeBackground(p.warped);applyFilter(p)}
 
@@ -946,7 +995,7 @@ function placeStamp(){
   if(!stamp.on)return;const r=cvRes.getBoundingClientRect(),w=stamp.wFrac*r.width,h=w*stamp.c.height/stamp.c.width;
   Object.assign(stampImg.style,{width:w+'px',height:h+'px',left:(r.left+stamp.cx*r.width-w/2)+'px',top:(r.top+stamp.cy*r.height-h/2)+'px'});
 }
-function endStamp(){stamp.on=false;show('#stampImg',false);show('#stampBar',false);show('#mainTools',true)}
+function endStamp(){stamp.on=false;show('#stampImg',false);show('#stampBar',false);show('#mainTools',true);endMask()}
 let sd=null;
 stampImg.addEventListener('pointerdown',e=>{sd=true;stampImg.setPointerCapture(e.pointerId);e.preventDefault()});
 stampImg.addEventListener('pointermove',e=>{if(!sd)return;const r=cvRes.getBoundingClientRect();stamp.cx=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));stamp.cy=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));placeStamp()});
@@ -957,6 +1006,72 @@ $('#bStampNo').onclick=endStamp;
 $('#bStamp').onclick=openPick;$('#bPickClose').onclick=()=>show('#pickModal',false);
 $('#bPickNew').onclick=()=>{show('#pickModal',false);$('#sigIn').click()};
 $('#bUnstamp').onclick=()=>{const p=pages[cur];p.stamps.pop();applyFilter(p);showResult()};
+
+/* ---------- che thông tin ---------- */
+const mask={on:false,mode:'black',from:null,to:null,group:0};
+function endMask(){mask.on=false;mask.from=null;show('#maskBar',false);cvRes.classList.remove('masking')}
+function addMask(p,x0,y0,x1,y1,group){
+  p.masks.push({mode:mask.mode,group,pts:[[x0,y0],[x1,y0],[x1,y1],[x0,y1]].map(q=>toSource(p,q))});
+}
+const rePaint=p=>{applyFilter(p);showResult()};
+$('#bMask').onclick=()=>{
+  if(!pages[cur].final)return;
+  mask.on=true;show('#mainTools',false);show('#maskBar');cvRes.classList.add('masking');showResult();
+};
+$('#bMaskOk').onclick=()=>{endStamp();showResult();renderThumbs()};
+$('#bMaskUndo').onclick=()=>{
+  const p=pages[cur];if(!p.masks.length){toast('Trang này chưa che gì');return}
+  const g=p.masks[p.masks.length-1].group;while(p.masks.length&&p.masks[p.masks.length-1].group===g)p.masks.pop();rePaint(p);
+};
+document.querySelectorAll('#maskBar [data-m]').forEach(b=>b.onclick=()=>{
+  mask.mode=b.dataset.m;document.querySelectorAll('#maskBar [data-m]').forEach(x=>x.classList.toggle('on',x===b));
+  if(mask.mode==='blur')toast('Làm mờ kém an toàn hơn che đen');
+});
+const maskPos=e=>{const r=cvRes.getBoundingClientRect();return[Math.min(cvRes.width,Math.max(0,(e.clientX-r.left)*cvRes.width/r.width)),Math.min(cvRes.height,Math.max(0,(e.clientY-r.top)*cvRes.height/r.height))]};
+cvRes.addEventListener('pointerdown',e=>{if(!mask.on)return;mask.from=mask.to=maskPos(e);cvRes.setPointerCapture(e.pointerId);e.preventDefault()});
+cvRes.addEventListener('pointermove',e=>{
+  if(!mask.on||!mask.from)return;mask.to=maskPos(e);
+  const c=cvRes.getContext('2d'),[a,b]=mask.from,[x,y]=mask.to,k=cvRes.width/cvRes.getBoundingClientRect().width;
+  c.drawImage(pages[cur].final,0,0);c.save();c.lineWidth=2*k;c.setLineDash([8*k,5*k]);c.strokeStyle='#3b82f6';c.fillStyle='rgba(59,130,246,.25)';
+  c.fillRect(a,b,x-a,y-b);c.strokeRect(a,b,x-a,y-b);c.restore();
+});
+cvRes.addEventListener('pointerup',()=>{
+  if(!mask.on||!mask.from)return;const[a,b]=mask.from,[x,y]=mask.to,p=pages[cur];mask.from=null;
+  const k=cvRes.width/cvRes.getBoundingClientRect().width;
+  if(Math.abs(x-a)>6*k&&Math.abs(y-b)>6*k){addMask(p,Math.min(a,x),Math.min(b,y),Math.max(a,x),Math.max(b,y),++mask.group+Date.now());rePaint(p)}
+  else cvRes.getContext('2d').drawImage(p.final,0,0);
+});
+cvRes.addEventListener('pointercancel',()=>{if(!mask.on)return;mask.from=null;cvRes.getContext('2d').drawImage(pages[cur].final,0,0)});
+
+/* tìm dãy số dài và email trong một dòng chữ máy đọc được */
+function findSecrets(words){
+  const boxes=[];let run=[];
+  const digits=t=>(t.match(/\d/g)||[]).length;
+  const flush=()=>{if(run.length&&run.reduce((n,w)=>n+digits(w.text),0)>=8)boxes.push(union(run));run=[]};
+  const union=ws=>({x0:Math.min(...ws.map(w=>w.bbox.x0)),y0:Math.min(...ws.map(w=>w.bbox.y0)),x1:Math.max(...ws.map(w=>w.bbox.x1)),y1:Math.max(...ws.map(w=>w.bbox.y1))});
+  for(const w of words){
+    if(/^[\d().+\-\/]+[,;.:]?$/.test(w.text)&&digits(w.text)){run.push(w);continue}
+    flush();
+    if(/@[\w\-]+\./.test(w.text)||digits(w.text)>=8)boxes.push(union([w]));
+  }
+  flush();return boxes;
+}
+$('#bMaskAuto').onclick=async()=>{
+  const p=pages[cur];busy(true);await tick();
+  try{
+    ocrProgress=()=>{};
+    const w=await getOcr(false),img=ocrImage(Object.assign({},p,{masks:[]}),'gray'),data=(await w.recognize(img)).data;
+    const kx=p.final.width/(img.width-40),ky=p.final.height/(img.height-40),group=Date.now();let n=0;
+    if(pages[cur]===p&&mask.on){
+      for(const l of data.lines||[])for(const b of findSecrets(l.words)){
+        const pad=(b.y1-b.y0)*ky*.15+2;
+        addMask(p,(b.x0-20)*kx-pad,(b.y0-20)*ky-pad,(b.x1-20)*kx+pad,(b.y1-20)*ky+pad,group);n++;
+      }
+      rePaint(p);toast(n?'Đã che '+n+' chỗ. Soát lại, máy có thể bỏ sót':'Không thấy số hay email, hãy khoanh tay');
+    }
+  }catch(e){toast(OCR_FAIL)}
+  busy(false);
+};
 
 /* ---------- OCR ---------- */
 const loadScript=u=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=()=>rej(new Error('load'));document.head.appendChild(s)});
@@ -980,6 +1095,7 @@ function ocrImage(p,filter){
 }
 const textCache=new WeakMap();
 async function readPage(p,care){
+  if(p.preset)return p.preset;
   const key=care?'best':'fast';let hit=textCache.get(p.final);if(hit&&hit[key])return hit[key];
   const w=await getOcr(care);let data=(await w.recognize(ocrImage(p,'gray'))).data;
   if(care){const b=(await w.recognize(ocrImage(p,'bw'))).data;if(b.confidence>data.confidence)data=b}
@@ -1047,19 +1163,19 @@ function showContacts(t){
 }
 
 /* xuất Word (.docx) */
-function zip(files){
+function zip(files,type='application/vnd.openxmlformats-officedocument.wordprocessingml.document'){
   const enc=new TextEncoder(),tbl=[...Array(256)].map((_,n)=>{let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0});
   const crc=u=>{let c=~0;for(const b of u)c=tbl[(c^b)&255]^(c>>>8);return (~c)>>>0};
   const rec=(sig,fields)=>{const b=[];const put=(v,n)=>{for(let i=0;i<n;i++)b.push((v>>>(8*i))&255)};put(sig,4);for(const[v,n]of fields)put(v,n);return new Uint8Array(b)};
   const parts=[],cd=[];let off=0,cdLen=0;
   for(const[name,text]of files){
-    const n=enc.encode(name),d=enc.encode(text),c=crc(d);
+    const n=enc.encode(name),d=typeof text==='string'?enc.encode(text):text,c=crc(d);
     const head=rec(0x04034b50,[[20,2],[0x800,2],[0,2],[0,2],[33,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2]]);
     const dir=rec(0x02014b50,[[20,2],[20,2],[0x800,2],[0,2],[0,2],[33,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2],[0,2],[0,2],[0,2],[0,4],[off,4]]);
     parts.push(head,n,d);cd.push(dir,n);off+=head.length+n.length+d.length;cdLen+=dir.length+n.length;
   }
   const end=rec(0x06054b50,[[0,2],[0,2],[files.length,2],[files.length,2],[cdLen,4],[off,4],[0,2]]);
-  return new Blob([...parts,...cd,end],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+  return new Blob([...parts,...cd,end],{type});
 }
 function buildDocx(text){
   const esc=s=>s.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -1210,7 +1326,8 @@ let chain=Promise.resolve(),saveT=0,lastSig='';
 function scheduleSave(){clearTimeout(saveT);saveT=setTimeout(()=>saveDoc(),1200)}
 /* chụp lại trạng thái ngay lúc gọi, ghi lần lượt để không đè nhau */
 const settings=list=>list.map(p=>({quad:p.quad.map(a=>a.slice()),filter:p.filter,br:p.br,ct:p.ct,sh:p.sh,noInk:p.noInk,rot:p.rot,
-  stamps:p.stamps.map(s=>({img:s.c.toDataURL('image/png'),cx:s.cx,cy:s.cy,wpx:s.wpx}))}));
+  stamps:p.stamps.map(s=>({img:s.c.toDataURL('image/png'),cx:s.cx,cy:s.cy,wpx:s.wpx})),
+  masks:p.masks.map(m=>({mode:m.mode,group:m.group,pts:m.pts.map(a=>a.slice())}))}));
 const sigOf=(id,set,list)=>id+JSON.stringify(set)+list.map(p=>p.uid).join();
 function saveDoc(name){
   clearTimeout(saveT);
@@ -1229,7 +1346,7 @@ function saveDoc(name){
       await hist('readwrite',s=>s.put({id,time:Date.now(),name:name||(old&&old.name)||'',thumb,pages:set}));
       lastSig=sig;histFail=false;
       const keys=await hist('readonly',s=>s.getAllKeys());
-      for(const x of keys.slice(0,-30))if(x!==id)await hist('readwrite',s=>s.delete(x));
+      for(const x of keys.slice(0,-100))if(x!==id)await hist('readwrite',s=>s.delete(x));
       return true;
     }catch(e){toast('Không lưu được lịch sử (máy hết chỗ hoặc đang duyệt ẩn danh)');return false}
   });
@@ -1242,7 +1359,7 @@ async function openDoc(id){
     for(const q of rec.pages){
       const src=toCanvas(await loadBitmap(new Blob([q.buf],{type:'image/jpeg'})));
       const p=newPage(src,'h',q.quad);
-      Object.assign(p,{filter:q.filter,br:q.br,ct:q.ct,sh:q.sh,noInk:q.noInk,rot:q.rot,buf:q.buf});
+      Object.assign(p,{filter:q.filter,br:q.br,ct:q.ct,sh:q.sh,noInk:q.noInk,rot:q.rot,buf:q.buf,masks:(q.masks||[]).map(m=>({...m}))});
       for(const s of q.stamps){const im=new Image();im.src=s.img;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);p.stamps.push({c,cx:s.cx,cy:s.cy,wpx:s.wpx})}
       processPage(p);made.push(p);await tick();
     }
@@ -1310,7 +1427,7 @@ addEventListener('popstate',()=>{
   const m=document.querySelector('.modal:not(.hide)');
   if(cam.stream)closeCam();
   else if(m)show('#'+m.id,false);
-  else if(stamp.on)endStamp();
+  else if(stamp.on||mask.on){endStamp();showResult()}
   else if(!atHome){if(mode==='crop'&&pages[cur].final)$('#bCropNo').click();else goHome()}
   else{history.back();return}
   history.pushState({qa:1},'');
@@ -1344,5 +1461,6 @@ setMode('crop');renderRecent();renderHist();
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.__scan={buildDocx,findContacts,suggestNames,addCanvas,select,pages,buildPdf,detectQuad,openSig,sig,mergeCards};
 </script>
+<script src="tools.js"></script>
 </body>
 </html>

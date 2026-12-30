@@ -1,6 +1,6 @@
 // Có mạng: luôn lấy bản mới nhất. Mất mạng: dùng bản đã lưu.
-const CACHE = 'quetanh-v3';
-const FILES = ['./', './index.html', './manifest.json', './icon.svg'];
+const CACHE = 'quetanh-v4';
+const FILES = ['./', './index.html', './tools.js', './manifest.json', './icon.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('quetanh-') && x !== CACHE).map(x => caches.delete(x))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
