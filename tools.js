@@ -114,7 +114,7 @@ async function readBackup(file,pw){
       rest.stamps=(rest.stamps||[]).filter(s=>isData(s.img));
       return rest;
     });
-    return{id:d.id,time:d.time,name:String(d.name||''),thumb:d.thumb,pages:list};
+    return{id:d.id,time:d.time,name:String(d.name||''),thumb:d.thumb,pages:list,...(typeof d.text==='string'?{text:d.text,textAll:!!d.textAll}:{})};
   });
   return{docs,sigs:(head.sigs||[]).filter(isData)};
 }
@@ -370,6 +370,7 @@ function drawOut(){
   }
 }
 async function toEditor(list){
+  if(list.length>40){toast('Chỉ mở được tối đa 40 trang một lần, hãy chọn bớt');return}
   show('#cvtModal',false);busy(true);await tick();
   let first=-1;
   try{
@@ -418,12 +419,15 @@ function pdfLines(items){
   }
   push();return lines;
 }
+let textDoc=null;
 async function textFromPdf(file){
   if(!file)return;
   const force=$('#srcForce').checked;
   busy(true);await tick();
+  /* đóng file PDF của lần đọc trước để khỏi giữ bộ nhớ */
+  if(textDoc){textDoc.loadingTask.destroy();textDoc=null}
   let doc;
-  try{doc=await openPdf(file)}catch(e){busy(false);toast(errText(e));return}
+  try{doc=textDoc=await openPdf(file)}catch(e){busy(false);toast(errText(e));return}
   busy(false);
   const made=[];
   await ocrPages(doc.numPages,async i=>{
@@ -445,5 +449,5 @@ $('#srcPdf').onclick=()=>{show('#srcModal',false);$('#pdfTextIn').click()};
 $('#srcNo').onclick=()=>show('#srcModal',false);
 $('#pdfTextIn').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';textFromPdf(f)});
 
-Object.assign(window.__scan,{textFromPdf,makeBackup,lock,restore,addPicked,openTask,cv});
+Object.assign(window.__scan,{openPdf,renderPage,errText,textFromPdf,makeBackup,lock,restore,addPicked,openTask,cv});
 })();
