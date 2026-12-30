@@ -562,6 +562,9 @@ document.body.insertAdjacentHTML('beforeend',`<div id="abModal" class="modal hid
   <p>Tesseract.js, PDF.js, jsQR: giấy phép Apache 2.0.<br>pdf-lib, fontkit, qrcode-generator: giấy phép MIT.<br>Phông DejaVu Sans: giấy phép phông DejaVu (Bitstream Vera).</p></details>
   <div class="big"><button id="abClose">Đóng</button></div></div></div>`);
 $('#bAbout').onclick=()=>{show('#abModal');$('#abModal .panel').scrollTop=0};
+$('#bAbout2').onclick=$('#bTipMore').onclick=$('#bAbout').onclick;
+try{show('#tipBar',!localStorage.getItem('qa_tip'))}catch(e){}
+$('#bTipOk').onclick=()=>{show('#tipBar',false);try{localStorage.setItem('qa_tip','1')}catch(e){}};
 $('#abClose').onclick=()=>show('#abModal',false);
 
 /* ================= trang Công cụ ================= */

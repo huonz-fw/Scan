@@ -194,6 +194,10 @@ button.warn{border-color:var(--warnline);color:var(--warntx)}
 #selBar .line{flex-wrap:nowrap;gap:6px;margin:4px 0}
 #selBar .line button{flex:1;min-width:0;padding:8px 4px;font-size:14px}
 #selInfo{font-weight:600;text-align:center;font-size:14px}
+.note{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px}
+.note span{flex:1 1 220px}.note button{min-height:38px}
+#tipBar span{flex-basis:100%}#tipBar button{flex:1}
+#bAbout2{display:block;margin:4px auto;background:none;border-color:transparent;color:var(--mut);font-size:13px;font-weight:400}
 #undoBar{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));max-width:440px;margin:0 auto;z-index:55;display:flex;align-items:center;gap:10px;background:#1f232c;color:#fff;border-radius:14px;padding:6px 6px 6px 14px;box-shadow:0 8px 30px #0006}
 #undoBar span{flex:1;font-size:14px}
 #undoBar button{background:none;border-color:transparent;color:#93c5fd;font-weight:700}
@@ -231,12 +235,14 @@ header{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(ma
     <div id="draft" class="box hide"><b id="draftTxt"></b>
       <div class="row"><button class="pri" id="bResume">Mở tiếp</button><button id="bDrop" class="warn">Bỏ bản này</button></div>
     </div>
+    <div id="upBar" class="note hide"><span>Đã có bản mới của app.</span><button class="pri" id="bUpdate">Cập nhật</button></div>
+    <div id="tipBar" class="note hide"><span>Máy đọc chữ có thể sai. Nhớ so với bản gốc trước khi ký, chuyển tiền hay nộp hồ sơ.</span><button id="bTipMore">Xem thêm</button><button class="pri" id="bTipOk">Đã hiểu</button></div>
     <div id="finder"><input type="text" id="q" placeholder="Tìm theo tên, nội dung" aria-label="Tìm bản quét" autocomplete="off"><button id="bView" aria-label="Đổi kiểu xem"></button><button id="bSel" aria-label="Chọn nhiều bản">☑</button></div>
     <div id="histList" class="list"></div>
     <div class="hint hide" id="histEmpty"></div>
     <div class="row hide" id="histFoot"><button id="bHistClear" class="warn">Xoá toàn bộ lịch sử</button></div>
     <div id="recent" class="box hide"><h3 style="margin-top:0">File đã xuất trước đây</h3><div id="recentList"></div></div>
-    <div class="hint">Ảnh và file chỉ nằm trên máy của bạn.</div>
+    <button id="bAbout2">Giấy tờ chỉ nằm trên máy này · Xem lưu ý ›</button>
   </div></div>
   <img id="stampImg" class="hide" alt="">
 </div>
@@ -341,6 +347,7 @@ header{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(ma
   <div class="seg"><button id="bBackup">⬇ Sao lưu</button><button id="bRestore">⬆ Khôi phục</button></div>
   <div class="big"><button id="bAbout">Quyền riêng tư và lưu ý</button></div>
   <div class="big"><button id="bSetClose">Đóng</button></div>
+  <div class="hint" id="verTxt"></div>
 </div></div>
 
 <!-- Thêm trang -->
@@ -1651,6 +1658,21 @@ function buildPdf(imgs,pm='a4'){
 
 setMode('crop');renderRecent();renderHist();
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* số bản: đổi mỗi lần đăng để app biết khi nào có bản mới */
+const APP_VER='2026.12.30-3';
+$('#verTxt').textContent='Bản '+APP_VER;
+let verAt=0;
+async function checkUpdate(){
+  if(!/^https?:/.test(location.protocol)||Date.now()-verAt<60000)return;verAt=Date.now();
+  try{const t=await(await fetch('index.html',{cache:'no-store'})).text(),m=t.match(/const APP_VER='([^']+)'/);if(m)show('#upBar',m[1]!==APP_VER)}catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
+setTimeout(checkUpdate,2500);
+$('#bUpdate').onclick=async()=>{
+  busy(true);
+  try{await chain;await Promise.all(['./','index.html','tools.js','office.js','office2.js'].map(f=>fetch(f,{cache:'reload'})))}catch(e){}
+  location.reload();
+};
 window.__scan={buildDocx,findContacts,suggestNames,addCanvas,select,pages,buildPdf,detectQuad,openSig,sig,mergeCards};
 </script>
 <script src="tools.js"></script>
